@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Средневековая Индия</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Marck+Script&family=Rozha+One&display=swap">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Концепция: один длинный свиток во тьме. Огромное INDIA стоит за арками-окнами с картинками,
+   секции чередуют чёрный, красный и золотой, а всё остальное всплывает при прокрутке. */
+:root{
+  --ink:#0c0a07;
+  --ink-2:#16110a;
+  --red:#a3201a;
+  --red-hot:#ee4435;
+  --saffron:#f5b81c;
+  --gold:#ffd25a;
+  --ivory:#f4e8c8;
+  --muted:#c2b48f;
+  --f-display:"Rozha One","Cormorant Garamond",Georgia,serif;
+  --f-text:"Cormorant Garamond","Times New Roman",Georgia,serif;
+  --f-hand:"Marck Script","Segoe Script","Brush Script MT",cursive;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html body{background:var(--ink);color:var(--ivory);font:500 1.25rem/1.65 var(--f-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+figure{margin:0}
+h1,h2,h3,p,ul,ol{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.wrap{position:relative;z-index:1;width:100%;max-width:1240px;margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ——— верхняя полоса ——— */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(12,10,7,.9);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(245,184,28,.2)}
+.top .wrap{display:flex;align-items:center;gap:1.4rem;min-height:56px}
+.brand{font:400 1.4rem/1 var(--f-display);letter-spacing:.08em;color:var(--saffron);text-decoration:none;flex:none}
+.nav{display:flex;gap:1.3rem;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;font:700 .85rem/1 var(--f-text);letter-spacing:.22em;text-transform:uppercase;
+  padding:.5rem 0;border-bottom:2px solid transparent;opacity:.72;transition:opacity .3s,color .3s,border-color .3s}
+.nav a:hover,.nav a.on{opacity:1}
+.nav a.on{color:var(--saffron);border-color:var(--red-hot)}
+.progress{position:absolute;left:0;bottom:-1px;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--saffron),var(--red-hot))}
+
+/* ——— общие блоки ——— */
+.sec{position:relative;overflow:clip;padding-block:clamp(4rem,9vw,8rem);scroll-margin-top:60px}
+.sec.alt{background:var(--ink-2)}
+.sec.glow{background:radial-gradient(60% 55% at 15% 40%,rgba(163,32,26,.5),transparent 70%),var(--ink)}
+.sec.red{background:var(--red);
+  background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 2px,transparent 2px 28px),repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 2px,transparent 2px 28px)}
+.sec.gold{background:var(--saffron);color:#1a1208}
+
+.bgword{position:absolute;z-index:0;left:50%;top:50%;font:400 clamp(7rem,30vw,26rem)/.8 var(--f-display);
+  white-space:nowrap;pointer-events:none;user-select:none;color:transparent;-webkit-text-stroke:1.5px rgba(245,184,28,.3);
+  transform:translate(calc(-50% + var(--p,0) * 7vw),-50%)}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+@media (min-width:900px){
+  .split{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split.flip .media{order:2}
+}
+.media{min-width:0}
+.copy{min-width:0}
+.copy p{max-width:36rem;margin-bottom:1.1rem}
+.eyebrow{font:700 .9rem/1.3 var(--f-text);letter-spacing:.3em;text-transform:uppercase;color:var(--saffron)}
+.eyebrow::before{content:"";display:inline-block;width:2.2rem;height:1px;background:currentColor;vertical-align:middle;margin-right:.8rem}
+h2{font:700 clamp(2.1rem,5.4vw,4rem)/1.05 var(--f-text);margin:.7rem 0 1.4rem;text-wrap:balance}
+h2 em,h1 em{font-style:italic;color:var(--saffron)}
+.verse{font:400 clamp(1.4rem,2.6vw,1.85rem)/1.4 var(--f-hand);color:var(--gold);border-left:2px solid var(--red-hot);padding-left:1rem;margin:1.6rem 0 0}
+figcaption{font:italic 500 1rem/1.4 var(--f-text);color:var(--muted);margin-top:1.1rem}
+
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:1.6rem 0 0}
+.tags li{font:700 .9rem/1 var(--f-text);letter-spacing:.14em;text-transform:uppercase;padding:.6rem .9rem;border:1px solid var(--saffron);color:var(--saffron)}
+
+.gold .eyebrow{color:#7d130d}
+.gold h2 em{color:#8e1a13}
+.gold .verse{color:#7d130d;border-color:#1a1208}
+.gold .bgword{-webkit-text-stroke-color:rgba(26,18,8,.28)}
+.gold .tags li{background:#1a1208;color:var(--gold);border-color:#1a1208}
+.gold figcaption{color:#4a3510}
+
+/* рамки для картинок */
+.arch-f{filter:drop-shadow(0 26px 34px rgba(0,0,0,.55))}
+.arch-f .o{clip-path:url(#ogee);padding:6px;aspect-ratio:4/5;background:linear-gradient(160deg,var(--gold),var(--saffron) 45%,var(--red-hot))}
+.arch-f.sq .o{aspect-ratio:1/1}
+.arch-f .i{width:100%;height:100%;clip-path:url(#ogee);background:var(--ink)}
+.arch-f img{width:100%;height:100%;object-fit:cover}
+.rect-f{border:1px solid var(--saffron);padding:10px;background:var(--ink);box-shadow:0 0 0 8px rgba(245,184,28,.12),0 28px 40px rgba(0,0,0,.5)}
+.rect-f img{width:100%;height:auto}
+.rect-f.tilt{transform:rotate(-1.6deg)}
+.rect-f.small{max-width:560px;margin-inline:auto}
+.rect-f.tall{max-width:420px;margin-inline:auto}
+
+/* ——— главный экран ——— */
+.hero{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(2.5rem,5vw,4.5rem) clamp(3.5rem,7vw,6rem);
+  background:radial-gradient(70% 45% at 50% 22%,rgba(163,32,26,.45),transparent 70%),var(--ink)}
+.stage{--w:clamp(5.2rem,26.5vw,23rem);position:relative;display:grid;justify-items:center}
+.sun{position:absolute;z-index:0;left:50%;top:calc(var(--w) * .5);width:calc(var(--w) * 3.3);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(238,68,53,.5) 0,rgba(163,32,26,.32) 38%,transparent 66%)}
+.sun::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1.5px dashed rgba(245,184,28,.4);animation:spin 90s linear infinite}
+.word{position:relative;z-index:1;display:flex;justify-content:center;font:400 var(--w)/.82 var(--f-display);letter-spacing:.01em;user-select:none}
+.word span{display:inline-block;padding-bottom:.05em;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(180deg,var(--gold) 0%,var(--saffron) 48%,var(--red-hot) 100%);-webkit-background-clip:text;background-clip:text;
+  animation:rise 1.1s var(--ease) both;animation-delay:calc(.15s + var(--i) * .11s)}
+.hero-arch{position:relative;z-index:2;width:clamp(260px,calc(var(--w) * 1.55),86vw);margin-top:calc(var(--w) * -.42);animation:archIn 1.2s var(--ease) .55s both}
+.hero-copy{position:relative;z-index:2;text-align:center;max-width:46rem;margin:clamp(1.6rem,3vw,2.6rem) auto 0}
+.hero-copy>*{animation:fadeUp .9s var(--ease) both}
+.hero-copy>:nth-child(1){animation-delay:1.0s}
+.hero-copy>:nth-child(2){animation-delay:1.15s}
+.hero-copy>:nth-child(3){animation-delay:1.3s}
+.hero-copy>:nth-child(4){animation-delay:1.45s}
+h1{font:700 clamp(2.6rem,8vw,5.6rem)/1.02 var(--f-text);margin:.5rem 0 .6rem;text-wrap:balance}
+.hero .verse{border:0;padding:0;margin:0 auto;max-width:34rem;font-size:clamp(1.5rem,3.4vw,2.2rem)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-block;padding:.85rem 1.6rem;font:700 1rem/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+  color:var(--ink);background:var(--saffron);border:2px solid var(--saffron);transition:transform .3s var(--ease),background .3s,color .3s}
+.btn:hover{transform:translateY(-3px);background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--saffron)}
+.btn.ghost:hover{background:var(--saffron);color:var(--ink)}
+
+/* ——— века ——— */
+.tl{margin-top:3rem;display:grid;gap:0}
+.ev{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;padding:0 0 2.6rem 1.8rem;border-left:2px solid rgba(244,232,200,.4)}
+.ev:last-child{padding-bottom:0}
+.ev::before{content:"";position:absolute;left:-9px;top:.35rem;width:16px;height:16px;background:var(--saffron);border:2px solid var(--red);transform:rotate(45deg)}
+.date{font:400 clamp(1.8rem,3.4vw,2.6rem)/1.1 var(--f-display);color:var(--gold)}
+.ev h3{font:700 1.7rem/1.2 var(--f-text);margin-bottom:.3rem}
+.ev p{max-width:40rem}
+@media (min-width:760px){
+  .ev{grid-template-columns:15rem minmax(0,1fr);gap:0 2.4rem;padding-left:2.4rem}
+}
+.sec.red .eyebrow{color:var(--gold)}
+.sec.red h2 em{color:var(--gold)}
+
+/* ——— знания ——— */
+.facts{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:1rem}
+.facts li{display:grid;grid-template-columns:minmax(6rem,9rem) minmax(0,1fr);gap:1rem;align-items:baseline;border-top:1px solid rgba(244,232,200,.25);padding-top:1rem}
+.facts b{font:400 1.5rem/1.1 var(--f-display);color:var(--saffron)}
+
+/* ——— финал ——— */
+.sec.finale{padding-bottom:0}
+.legacy{list-style:none;padding:0;margin:2.6rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1.4rem}
+.legacy li{border-top:2px solid var(--red-hot);padding-top:1rem}
+.legacy h3{font:400 1.45rem/1.2 var(--f-display);color:var(--gold);margin-bottom:.4rem}
+.legacy p{font-size:1.1rem;line-height:1.5}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center;margin-top:3.5rem;color:var(--muted);font-size:1rem}
+.endword{display:flex;justify-content:center;font:400 clamp(6rem,30vw,27rem)/.8 var(--f-display);margin:1.5rem 0 -.16em;user-select:none}
+.endword span{display:inline-block;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(180deg,var(--gold) 0%,var(--saffron) 50%,var(--red-hot) 100%);-webkit-background-clip:text;background-clip:text}
+
+/* ——— всплывающие анимации ——— */
+.js .rv{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.pop{transform:scale(.6);transition-timing-function:ease,cubic-bezier(.34,1.56,.64,1)}
+.js .rv.l{transform:translateX(-70px)}
+.js .rv.r{transform:translateX(70px)}
+.js .rv.in{opacity:1;transform:none}
+
+@keyframes rise{from{opacity:0;transform:translateY(55%)}to{opacity:1;transform:none}}
+@keyframes archIn{from{opacity:0;transform:translateY(70px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .word span,.hero-arch,.hero-copy>*,.sun::after{animation:none}
+  .bgword{transform:translate(-50%,-50%)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="ogee" clipPathUnits="objectBoundingBox">
+      <path d="M0,1 L0,.5 C0,.32 .2,.2 .38,.14 C.46,.11 .5,.05 .5,0 C.5,.05 .54,.11 .62,.14 C.8,.2 1,.32 1,.5 L1,1 Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="В начало">INDIA</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#map">Карта</a>
+      <a href="#time">Века</a>
+      <a href="#temples">Храмы</a>
+      <a href="#sand">Золото</a>
+      <a href="#trade">Базары</a>
+      <a href="#music">Музыка</a>
+      <a href="#mind">Знание</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<section class="hero">
+  <div class="wrap">
+    <div class="stage">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="word" aria-hidden="true"><span style="--i:0">I</span><span style="--i:1">N</span><span style="--i:2">D</span><span style="--i:3">I</span><span style="--i:4">A</span></div>
+      <div class="hero-arch arch-f">
+        <div class="o"><div class="i"><img src="img/market.jpg" width="736" height="736" alt="Город у воды: арки, купола и торговые ряды на набережной" style="object-position:58% 50%"></div></div>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">около VI — XVI веков</p>
+      <h1>Средневековая <em>Индия</em></h1>
+      <p class="verse">Где купола ловят первый свет, а реки помнят имена царей.</p>
+      <div class="cta-row">
+        <a class="btn" href="#map">Развернуть свиток</a>
+        <a class="btn ghost" href="#time">Века и государства</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАРТА -->
+<section class="sec alt" id="map">
+  <div class="bgword" aria-hidden="true">INDIA</div>
+  <div class="wrap split">
+    <figure class="media rv l">
+      <div class="rect-f small"><img src="img/map.jpg" width="480" height="360" alt="Старинная карта Индостана и острова Цейлон"></div>
+      <figcaption>Старинная карта Индостана и острова Цейлон</figcaption>
+    </figure>
+    <div class="copy">
+      <p class="eyebrow rv">Земля между двух морей</p>
+      <h2 class="rv" style="--d:.08s">Полуостров, <em>обнятый муссоном</em></h2>
+      <p class="rv" style="--d:.16s">На севере Индию замыкают Гималаи, на юге она вдаётся в океан клином, а по обе стороны плещутся Аравийское море и Бенгальский залив. Плодородные равнины Ганга кормили царства севера, плоскогорье Декан и берега юга — своих правителей и купцов.</p>
+      <p class="rv" style="--d:.24s">Сезонные ветры-муссоны приводили корабли в индийские гавани: зимой в одну сторону, летом в другую. Поэтому страна была не краем света, а его перекрёстком.</p>
+      <p class="verse rv" style="--d:.32s">Ветер приходит каждый год и приносит мир к порогу.</p>
+      <ul class="tags">
+        <li class="rv pop" style="--d:.1s">Гималаи</li>
+        <li class="rv pop" style="--d:.2s">Равнина Ганга</li>
+        <li class="rv pop" style="--d:.3s">Плоскогорье Декан</li>
+        <li class="rv pop" style="--d:.4s">Малабарский берег</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ВЕКА -->
+<section class="sec red" id="time">
+  <div class="wrap">
+    <p class="eyebrow rv">606 — 1526</p>
+    <h2 class="rv" style="--d:.08s">Века, <em>цари и султаны</em></h2>
+    <p class="rv" style="--d:.16s;max-width:38rem">Девять веков, шесть шагов. Государства вырастали, сталкивались и уступали место новым, а культура от этого только богатела.</p>
+    <div class="tl">
+      <div class="ev rv">
+        <div class="date">606–647</div>
+        <div><h3>Харша собирает север</h3><p>Правитель Харша объединяет значительную часть северной Индии со столицей в Каннауджа. После его смерти держава распадается на множество княжеств.</p></div>
+      </div>
+      <div class="ev rv">
+        <div class="date">711</div>
+        <div><h3>Арабы приходят в Синд</h3><p>Войско Мухаммада ибн Касима занимает Синд в долине Инда. Так ислам впервые прочно закрепляется в Южной Азии.</p></div>
+      </div>
+      <div class="ev rv">
+        <div class="date">985–1014</div>
+        <div><h3>Чола выходят в океан</h3><p>При Раджарадже I южная династия Чола посылает флоты к Шри-Ланке и Мальдивам. В Танджавуре около 1010 года достроен храм Брихадишвара.</p></div>
+      </div>
+      <div class="ev rv">
+        <div class="date">1206–1526</div>
+        <div><h3>Делийский султанат</h3><p>В Дели правят пять династий подряд. Растут мечети, минареты и медресе, а персидская и индийская культуры сплетаются в новый стиль.</p></div>
+      </div>
+      <div class="ev rv">
+        <div class="date">1336–1565</div>
+        <div><h3>Виджаянагар</h3><p>Харихара и Букка основывают на юге государство со столицей в Хампи, известной храмами и рынками. Поражение при Таликоте в 1565 году ломает его силу.</p></div>
+      </div>
+      <div class="ev rv">
+        <div class="date">1526</div>
+        <div><h3>Бабур у Панипата</h3><p>Бабур побеждает последнего делийского султана Ибрахима Лоди и закладывает основу империи Великих Моголов.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ХРАМЫ -->
+<section class="sec" id="temples">
+  <div class="bgword" aria-hidden="true">INDIA</div>
+  <div class="wrap split flip">
+    <figure class="media rv r">
+      <div class="arch-f"><div class="o"><div class="i"><img src="img/procession.jpg" width="736" height="736" alt="Шествие слонов с царским балдахином перед храмовой башней-гопурамом"></div></div></div>
+      <figcaption>Праздничное шествие слонов у храмовых ворот (иллюстрация)</figcaption>
+    </figure>
+    <div class="copy">
+      <p class="eyebrow rv">Храмы-горы и царские шествия</p>
+      <h2 class="rv" style="--d:.08s">Башни, <em>касающиеся неба</em></h2>
+      <p class="rv" style="--d:.16s">На юге цари строили храмы как горы. Каменные башни-гопурамы поднимались над городами, а храмовый двор был и площадью, и рынком, и сценой для праздников.</p>
+      <p class="rv" style="--d:.24s">В дни торжеств по улицам шли слоны в расшитых попонах, под зонтами-балдахинами ехали правители, гремели барабаны и звучали раковины.</p>
+      <p class="verse rv" style="--d:.32s">Слон ступает, и город замирает, будто слушает землю.</p>
+      <ul class="tags">
+        <li class="rv pop" style="--d:.1s">Танджавур</li>
+        <li class="rv pop" style="--d:.2s">Хампи</li>
+        <li class="rv pop" style="--d:.3s">Гопурам</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ЗОЛОТО ПЕСЧАНИКА -->
+<section class="sec gold" id="sand">
+  <div class="bgword" aria-hidden="true">INDIA</div>
+  <div class="wrap split">
+    <figure class="media rv l">
+      <div class="arch-f sq"><div class="o"><div class="i"><img src="img/domes.jpg" width="735" height="490" alt="Купольные павильоны из золотистого песчаника на закате" style="object-position:32% 50%"></div></div></div>
+      <figcaption>Чхатри: купольные павильоны на колоннах из золотистого песчаника</figcaption>
+    </figure>
+    <div class="copy">
+      <p class="eyebrow rv">Золото песчаника</p>
+      <h2 class="rv" style="--d:.08s">Раджпуты, <em>воины и поэты</em></h2>
+      <p class="rv" style="--d:.16s">На западе, в пустынном Раджастхане, правили раджпутские роды. Их крепости и дворцы вырастали из жёлтого песчаника. Таким был Джайсалмер, основанный в 1156 году.</p>
+      <p class="rv" style="--d:.24s">Над местами памяти правителей поднимались чхатри. А раджпутская княжна Мирабай (XVI век) стала одной из самых любимых поэтесс страны: она слагала песни о Кришне.</p>
+      <p class="verse rv" style="--d:.32s">Камень впитывает день и ночью отдаёт его тёплым светом.</p>
+      <ul class="tags">
+        <li class="rv pop" style="--d:.1s">Раджастхан</li>
+        <li class="rv pop" style="--d:.2s">Джайсалмер, 1156</li>
+        <li class="rv pop" style="--d:.3s">Мирабай</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- БАЗАРЫ -->
+<section class="sec alt" id="trade">
+  <div class="bgword" aria-hidden="true">INDIA</div>
+  <div class="wrap split flip">
+    <figure class="media rv r">
+      <div class="rect-f tilt"><img src="img/bazaar.jpg" width="734" height="412" alt="Шумный восточный базар с лотками и вывесками"></div>
+      <figcaption>Восточный базар: сюда приходили пряности и ткани с индийских берегов</figcaption>
+    </figure>
+    <div class="copy">
+      <p class="eyebrow rv">Дорога пряностей</p>
+      <h2 class="rv" style="--d:.08s">Базары, где пахнет <em>дальними странами</em></h2>
+      <p class="rv" style="--d:.16s">Из портов Каликута, Камбея и Кулама грузы уходили к арабским и персидским купцам, а с 1498 года и к европейским. Везли малабарский перец, корицу, хлопковые ткани, индиго, самоцветы и вутц, тигельную сталь для лучших клинков.</p>
+      <p class="rv" style="--d:.24s">Дальше караваны и корабли несли всё это в города Ближнего Востока и к берегам Средиземного моря.</p>
+      <p class="verse rv" style="--d:.32s">Перец — чёрное золото, а караван — его длинная песня.</p>
+      <ul class="tags">
+        <li class="rv pop" style="--d:.05s">Перец</li>
+        <li class="rv pop" style="--d:.12s">Корица</li>
+        <li class="rv pop" style="--d:.19s">Хлопок</li>
+        <li class="rv pop" style="--d:.26s">Индиго</li>
+        <li class="rv pop" style="--d:.33s">Самоцветы</li>
+        <li class="rv pop" style="--d:.4s">Вутц</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- МУЗЫКА -->
+<section class="sec glow" id="music">
+  <div class="bgword" aria-hidden="true">INDIA</div>
+  <div class="wrap split">
+    <figure class="media rv l">
+      <div class="arch-f"><div class="o"><div class="i"><img src="img/dance.jpg" width="736" height="866" alt="Танцовщица кружится в зеркальном зале под музыку ситара и таблы"></div></div></div>
+      <figcaption>Танец и музыка при дворе (иллюстрация)</figcaption>
+    </figure>
+    <div class="copy">
+      <p class="eyebrow rv">Звук, свет и жест</p>
+      <h2 class="rv" style="--d:.08s">Танец, <em>в котором кружится зал</em></h2>
+      <p class="rv" style="--d:.16s">При дворах и храмах рождались классическая музыка и танец. На севере развивался катхак: рассказ телом и ногами под ритм таблы и напев ситара. Само слово идёт от «катха», история.</p>
+      <p class="rv" style="--d:.24s">Делийский поэт и музыкант Амир Хусрау (1253–1325) соединял персидские и индийские напевы, и по преданию ему приписывают создание ситара и таблы. Ткач Кабир (XV век) учил, что Бог живёт в сердце, а не в храме или мечети.</p>
+      <p class="verse rv" style="--d:.32s">Ритм — это шаг, звон — это браслет, а зал — зеркало для танца.</p>
+      <ul class="tags">
+        <li class="rv pop" style="--d:.1s">Катхак</li>
+        <li class="rv pop" style="--d:.2s">Ситар</li>
+        <li class="rv pop" style="--d:.3s">Табла</li>
+        <li class="rv pop" style="--d:.4s">Кабир</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ЗНАНИЕ -->
+<section class="sec" id="mind">
+  <div class="bgword" aria-hidden="true">INDIA</div>
+  <div class="wrap split flip">
+    <figure class="media rv r">
+      <div class="rect-f tall"><img src="img/manuscript.jpg" width="736" height="1298" alt="Старинная рукопись с миниатюрами и строками на деванагари"></div>
+      <figcaption>Рукопись с миниатюрами: слова, пережившие века</figcaption>
+    </figure>
+    <div class="copy">
+      <p class="eyebrow rv">Знание, написанное от руки</p>
+      <h2 class="rv" style="--d:.08s">Ноль, звёзды и <em>тысячи рукописей</em></h2>
+      <p class="rv" style="--d:.16s">Книги переписывали на пальмовых листьях, берёсте и бумаге, украшая их миниатюрами. Учёные работали с числами и небом, а их открытия расходились далеко за пределы страны. Индийские цифры дошли до Европы через арабский мир.</p>
+      <ul class="facts">
+        <li class="rv" style="--d:.1s"><b>628</b><span>Брахмагупта записывает правила действий с нулём.</span></li>
+        <li class="rv" style="--d:.2s"><b>XII век</b><span>Бхаскара II пишет об астрономии и алгебре.</span></li>
+        <li class="rv" style="--d:.3s"><b>XIV–XV вв.</b><span>Керальская школа Мадхавы выводит бесконечные ряды для синуса и числа π.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ФИНАЛ -->
+<section class="sec glow finale" id="end">
+  <div class="wrap">
+    <p class="eyebrow rv">Что осталось</p>
+    <h2 class="rv" style="--d:.08s">Страна, которая <em>звучит до сих пор</em></h2>
+    <p class="rv" style="--d:.16s;max-width:40rem">Века ушли, а ситар по-прежнему тянет вечер, индийские пряности живут на кухнях всего мира, а арки и купола хранят отблеск того рассвета.</p>
+    <ul class="legacy">
+      <li class="rv pop" style="--d:.05s"><h3>Ноль и цифры</h3><p>Десятичная запись с нулём дошла до Европы через арабский мир.</p></li>
+      <li class="rv pop" style="--d:.15s"><h3>Пряности и ткани</h3><p>Перец, корица и хлопок связали Индию с половиной мира.</p></li>
+      <li class="rv pop" style="--d:.25s"><h3>Музыка и танец</h3><p>Раги, катхак и поэзия бхакти живы и сегодня.</p></li>
+      <li class="rv pop" style="--d:.35s"><h3>Арки и купола</h3><p>Храмовые башни и павильоны из песчаника стоят до сих пор.</p></li>
+    </ul>
+    <div class="foot rv">
+      <span>Сайт-презентация · Средневековая Индия · около VI–XVI веков</span>
+      <a class="btn ghost" href="#top">Наверх</a>
+    </div>
+    <div class="endword rv" aria-hidden="true"><span>I</span><span>N</span><span>D</span><span>I</span><span>A</span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = false;
+  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+  /* всплывающие появления */
+  var items = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window) || reduce) {
+    root.classList.remove("js");
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  /* полоса прогресса, подсветка раздела, сдвиг больших букв INDIA */
+  var bar = document.querySelector(".progress");
+  var words = Array.prototype.slice.call(document.querySelectorAll(".bgword"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var queued = false;
+
+  function frame() {
+    queued = false;
+    var vh = window.innerHeight;
+    var max = document.documentElement.scrollHeight - vh;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (bar) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+    var cur = -1;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= vh * 0.4) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
+    if (!reduce) {
+      words.forEach(function (w) {
+        var r = w.parentNode.getBoundingClientRect();
+        var p = ((r.top + r.height / 2) - vh / 2) / vh;
+        w.style.setProperty("--p", Math.max(-1, Math.min(1, p)).toFixed(3));
+      });
+    }
+  }
+  function queue() { if (!queued) { queued = true; window.requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  frame();
+})();
+</script>
+</body>
+</html>
